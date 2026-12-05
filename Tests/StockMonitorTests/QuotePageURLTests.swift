@@ -59,4 +59,22 @@ struct QuotePageURLTests {
         #expect(chart.absoluteString == "https://query1.finance.yahoo.com/v8/finance/chart/\(encoded)?interval=1d&range=5d")
         #expect(chart.query == "interval=1d&range=5d")
     }
+
+    @Test(arguments: [
+        ("AAPL", "https://finance.yahoo.com/quote/AAPL/news/"),
+        ("BZ=F", "https://finance.yahoo.com/quote/BZ%3DF/news/"),
+        ("^GSPC", "https://finance.yahoo.com/quote/%5EGSPC/news/"),
+        ("BTC-USD", "https://finance.yahoo.com/quote/BTC-USD/news/"),
+        ("A/B", "https://finance.yahoo.com/quote/A%2FB/news/"),
+    ])
+    func buildsTheNewsPageURL(symbol: String, expected: String) {
+        #expect(QuoteService.newsPageURL(symbol).absoluteString == expected)
+    }
+
+    @Test(arguments: edgeCaseSymbols)
+    func newsURLUsesTheSameEncodingAsTheQuotePage(symbol: String) {
+        let quote = QuoteService.quotePageURL(symbol).absoluteString
+        let news = QuoteService.newsPageURL(symbol).absoluteString
+        #expect(news == quote + "/news/")
+    }
 }

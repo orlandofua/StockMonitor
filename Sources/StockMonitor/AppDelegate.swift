@@ -217,6 +217,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let open = action("Open in Yahoo Finance", #selector(openInYahooFinance(_:)))
         open.representedObject = sym
         menu.addItem(open)
+        let news = action("Show News on Yahoo Finance", #selector(showYahooFinanceNews(_:)))
+        news.representedObject = sym
+        menu.addItem(news)
         menu.addItem(.separator())
 
         menu.addItem(action("Refresh Now", #selector(refreshNow), key: "r"))
@@ -330,6 +333,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func openInYahooFinance(_ sender: NSMenuItem) {
         guard let sym = sender.representedObject as? String else { return }
         NSWorkspace.shared.open(QuoteService.quotePageURL(sym))
+    }
+
+    @objc private func showYahooFinanceNews(_ sender: NSMenuItem) {
+        guard let sym = sender.representedObject as? String else { return }
+        NSWorkspace.shared.open(QuoteService.newsPageURL(sym))
     }
 
     @objc private func removeSymbol(_ sender: NSMenuItem) {

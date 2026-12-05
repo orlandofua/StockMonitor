@@ -54,6 +54,11 @@ enum QuoteService {
         URL(string: "https://finance.yahoo.com/quote/\(pathEncoded(symbol))")!
     }
 
+    /// The symbol's news page on the Yahoo Finance website (issue #72).
+    static func newsPageURL(_ symbol: String) -> URL {
+        URL(string: "https://finance.yahoo.com/quote/\(pathEncoded(symbol))/news/")!
+    }
+
     /// `symbol` as a single URL path segment. `=`, `^` and `/` are encoded too,
     /// so `BZ=F` becomes `BZ%3DF` and `^GSPC` becomes `%5EGSPC`.
     private static func pathEncoded(_ symbol: String) -> String {
